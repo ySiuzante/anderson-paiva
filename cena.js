@@ -60,6 +60,6 @@ void main(){
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, nome);
   }
   const Cena_H = () => innerWidth <= 800 ? -.2 : -.16;
-  return { tamanho, H: Cena_H, baixar() { if (escala > .8) { escala *= .8; tamanho(); } },
+  return { tamanho, H: Cena_H, baixar() { if (escala > .62) { escala *= .8; tamanho(); } },
     desenhar(e) { gl.uniform2f(U.R, cv.width, cv.height); for (const k of ['T', 'Alt', 'Via', 'Luz', 'Nome', 'Sobe']) gl.uniform1f(U[k], e[k]); gl.uniform1f(U.H, Cena_H()); gl.uniform3fv(U.C, e.C); gl.uniform4fv(U.Sol, e.Sol); gl.drawArrays(gl.TRIANGLES, 0, 3); } };
 })();
